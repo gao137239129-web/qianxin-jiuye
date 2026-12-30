@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* 尽早清除外部预览壳注入的悬浮水印/工具条覆盖层（自有服务器部署时本段无副作用） */
+(function(){
+  function purge(){
+    var ids = ["ccm-html-header-ssr"];
+    for(var i=0;i<ids.length;i++){
+      var n = document.getElementById(ids[i]);
+      if(n && n.parentNode) n.parentNode.removeChild(n);
+    }
+    var all = document.querySelectorAll("[data-miaoda-overlay]");
+    for(var j=0;j<all.length;j++){ if(all[j].parentNode) all[j].parentNode.removeChild(all[j]); }
+    var cm = document.getElementById("miaoda-html-comment");
+    if(cm && cm.parentNode) cm.parentNode.removeChild(cm);
+  }
+  purge();
+  var st = document.createElement("style");
+  st.textContent = "#ccm-html-header-ssr,[data-miaoda-overlay],#miaoda-html-comment{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}";
+  (document.head || document.documentElement).appendChild(st);
+  function watch(){
+    purge();
+    if(document.body && typeof MutationObserver !== "undefined" && !window.__qxPurgeWatching){
+      window.__qxPurgeWatching = 1;
+      try{ new MutationObserver(purge).observe(document.documentElement, {childList:true, subtree:true}); }catch(e){}
+    }
+  }
+  watch();
+  document.addEventListener("DOMContentLoaded", watch);
+  window.addEventListener("load", watch);
+  var times = 0;
+  var timer = setInterval(function(){ purge(); if(++times > 120) clearInterval(timer); }, 500);
+})();
+</script>
+<title>黔信酒业 · 贵州省仁怀市黔信酒业有限公司 | 茅台镇核心产区酱香白酒</title>
+<meta name="description" content="贵州省仁怀市黔信酒业有限公司，位于茅台镇核心酿酒产区，酒体储备1000吨。旗下玺台御品、京畿神韵、黔信坊贵宾接待酒、聚团圆，支持企业定制酒（G1/G2/G3/M1/M2/21酒体）。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 茅台官网风格基调 ===== */
+:root{
+  --gold:#b28247;          /* 茅台官网主金 #b28247 */
+  --gold-bright:#c58f39;   /* 茅台官网辅金 #c58f39 */
+  --gold-light:#d8be8a;
+  --gold-call:#f0c88e;     /* 黑底书法金字 */
+  --red:#c2352a;           /* 茅台红 #c2352a */
+  --red-deep:#a22820;
+  --cream:#f8f6f0;         /* 米白宣纸底 */
+  --cream-2:#f3efe5;
+  --ink:#2b2622;
+  --sub:#6d6868;           /* 茅台官网辅助灰 #6d6868 */
+  --line-gold:rgba(178,130,71,.24);
+  --nav-h:76px;
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --sans:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --call:"Ma Shan Zheng","Kaiti SC","STKaiti","KaiTi","楷体",serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","楷体",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* 隐藏外部预览容器注入的悬浮水印与工具条覆盖层 */
+#ccm-html-header-ssr,[data-miaoda-overlay]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit}
+::selection{background:rgba(178,130,71,.25);color:var(--ink)}
+
+/* ===== 顶部导航（茅台官网式） ===== */
+.top-nav{
+  position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:150;
+  background:rgba(255,255,255,.97);box-shadow:0 1px 0 rgba(178,130,71,.18);
+  transition:box-shadow .3s,background .3s;
+}
+.top-nav.scrolled{box-shadow:0 6px 24px rgba(43,38,34,.08)}
+.nav-inner{max-width:1360px;height:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;flex:none}
+.brand-emblem{
+  width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:23px;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 4.5px var(--red);position:relative;flex:none;
+}
+.brand-txt .cn{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.14em;color:var(--red);line-height:1.15}
+.brand-txt .en{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:500;margin-top:3px;text-transform:uppercase}
+.main-nav{height:100%;display:flex;align-items:center}
+.main-nav > ul{list-style:none;display:flex;align-items:center;height:100%;gap:6px}
+.nav-item{position:relative;height:100%;display:flex;align-items:center}
+.nav-item > a{
+  display:block;padding:8px 18px;font-size:16.5px;color:#3a3532;font-weight:500;letter-spacing:.05em;
+  border-radius:3px;transition:color .25s,background .25s;position:relative;
+}
+.nav-item > a::after{
+  content:"";position:absolute;left:18px;right:18px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s var(--ease);
+}
+.nav-item:hover > a,.nav-item > a.active{color:var(--red)}
+.nav-item > a.active::after,.nav-item:hover > a::after{transform:scaleX(1)}
+.dropdown{
+  position:absolute;top:var(--nav-h);left:50%;transform:translate(-50%,8px);min-width:188px;
+  background:#fff;border:1px solid var(--line-gold);box-shadow:0 14px 34px rgba(43,38,34,.1);
+  padding:8px 0;opacity:0;visibility:hidden;transition:all .25s var(--ease);border-radius:2px;list-style:none;
+}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dropdown li a{display:block;padding:10px 22px;font-size:14.5px;color:var(--sub);transition:all .2s}
+.dropdown li a:hover{background:rgba(178,130,71,.08);color:var(--red);padding-left:28px}
+
+.nav-actions{display:flex;align-items:center;gap:14px}
+.cart-btn{position:relative;width:40px;height:40px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--ink);border:1px solid rgba(0,0,0,.1);transition:all .2s}
+.cart-btn:hover{border-color:var(--gold);color:var(--gold)}
+.cart-btn svg{width:19px;height:19px}
+.cart-count{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:600;display:none}
+.cart-count.show{display:block}
+.buy-link{
+  display:inline-flex;align-items:center;justify-content:center;padding:9px 22px;background:var(--red);color:#fff;
+  font-size:15px;border-radius:3px;letter-spacing:.08em;transition:background .25s;
+}
+.buy-link:hover{background:var(--red-deep)}
+.menu-btn{display:none;width:40px;height:40px;position:relative}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;background:var(--ink);transition:transform .25s}
+.menu-btn i{transform:translate(-50%,-50%);background:transparent}
+.menu-btn i::before{transform:translate(-50%,-6px)}
+.menu-btn i::after{transform:translate(-50%,6px)}
+.menu-btn[aria-expanded="true"] i::before{transform:translate(-50%,0) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{transform:translate(-50%,0) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:var(--nav-h) 0 0 0;z-index:140;background:var(--cream);padding:20px 28px 40px;overflow-y:auto;display:none}
+.mobile-menu.is-open{display:block}
+.mobile-menu a{display:block;padding:16px 0;font-size:19px;font-family:var(--serif);border-bottom:1px solid var(--line-gold);color:var(--ink)}
+
+/* ===== 满屏圆点导航（fullpage 风格） ===== */
+.fp-nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:14px}
+.fp-nav ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.fp-nav a{position:relative;width:10px;height:10px;border-radius:50%;background:rgba(178,130,71,.38);display:block;border:1px solid rgba(178,130,71,.55);transition:all .3s}
+.fp-nav a::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid transparent;transition:all .3s}
+.fp-nav a.active{background:var(--red);border-color:var(--red)}
+.fp-nav a.active::before{border-color:rgba(194,53,42,.45)}
+.fp-nav a:hover::after{
+  content:attr(data-label);position:absolute;right:24px;top:50%;transform:translateY(-50%);
+  white-space:nowrap;background:rgba(43,38,34,.88);color:#fff;font-size:12px;padding:4px 10px;border-radius:3px;letter-spacing:.05em;
+}
+.fp-nav.on-dark a{background:rgba(240,200,142,.45);border-color:rgba(240,200,142,.7)}
+.fp-nav.on-dark a.active{background:var(--gold-call);border-color:var(--gold-call)}
+
+/* ===== 通用版式 ===== */
+.section{position:relative;padding:112px 24px;overflow:hidden}
+.section.paper{background:var(--cream)}
+.section.cream2{background:var(--cream-2)}
+.wrap{max-width:1220px;margin:0 auto;position:relative;z-index:2}
+/* 祥云门楼纹饰标题（茅台官网同款结构） */
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-title-wrap{display:inline-flex;align-items:center;gap:22px}
+.ornament{width:110px;height:40px;color:var(--gold);opacity:.85;flex:none}
+.ornament.flip{transform:scaleX(-1)}
+h2.sec-title{font-size:clamp(28px,3vw,38px);font-weight:700;color:var(--gold);letter-spacing:.28em;text-indent:.28em;font-family:var(--sans);line-height:1.2}
+.sec-sub{font-size:14px;letter-spacing:.32em;color:var(--sub);margin-top:14px}
+.sec-head.light h2.sec-title{color:var(--gold-call)}
+.sec-head.light .sec-sub{color:rgba(240,200,142,.7)}
+.sec-head.light .ornament{color:var(--gold-light)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:2px;font-size:15px;font-weight:500;letter-spacing:.08em;transition:all .25s;cursor:pointer}
+.btn-red{background:var(--red);color:#fff;border:1px solid var(--red)}
+.btn-red:hover{background:var(--red-deep);border-color:var(--red-deep)}
+.btn-gold{background:var(--gold);color:#fff;border:1px solid var(--gold)}
+.btn-gold:hover{background:#9b7138;border-color:#9b7138}
+.btn-outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-outline:hover{background:rgba(178,130,71,.08)}
+.btn-outline-light{background:transparent;color:var(--gold-call);border:1px solid rgba(240,200,142,.6)}
+.btn-outline-light:hover{background:rgba(240,200,142,.12)}
+.btn-sm{padding:8px 18px;font-size:13.5px}
+.more-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:14px;letter-spacing:.06em}
+.more-link:hover{color:var(--red)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.1s}
+.reveal[data-delay="2"]{transition-delay:.2s}
+.reveal[data-delay="3"]{transition-delay:.3s}
+
+/* ===== PAGE 1：首屏酒浪（仿茅台 page1） ===== */
+.hero{
+  position:relative;min-height:100vh;padding:var(--nav-h) 24px 0;
+  background:#000;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:var(--nav-h) 0 0 0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center center}
+.hero-inner{position:relative;z-index:2;max-width:1320px;width:100%;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding-bottom:60px}
+.hero-left{padding-left:clamp(0px,3vw,48px)}
+.hero-company-cn{font-family:var(--serif);font-size:clamp(15px,1.4vw,19px);letter-spacing:.22em;color:rgba(240,200,142,.85)}
+.hero-company-en{font-size:11px;letter-spacing:.26em;color:rgba(240,200,142,.45);margin-top:8px;text-transform:uppercase}
+.hero-badge-line{margin-top:34px;width:64px;height:2px;background:var(--gold-call);opacity:.7}
+.hero-tags{margin-top:28px;font-size:15px;color:#d8cfc2;letter-spacing:.12em;line-height:2}
+.hero-tags span{display:inline-block;border:1px solid rgba(240,200,142,.28);padding:3px 12px;margin:0 10px 10px 0;font-size:13px;border-radius:2px;color:#ead5b4}
+.hero-btns{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap}
+.hero-right{text-align:right;padding-right:clamp(0px,3vw,56px)}
+.hero-calli{
+  font-family:var(--call);font-weight:400;font-size:clamp(64px,8.6vw,136px);line-height:1.12;color:var(--gold-call);
+  letter-spacing:.14em;text-shadow:0 6px 30px rgba(0,0,0,.5);
+}
+.hero-calli small{display:block;font-size:.52em;letter-spacing:.32em;margin-top:14px;color:var(--gold-call)}
+.hero-slogan-sub{font-family:var(--serif);font-size:clamp(16px,1.6vw,22px);color:#e5d6bd;letter-spacing:.32em;margin-top:26px}
+.slide-down-hint{
+  position:absolute;left:48px;bottom:28px;z-index:3;display:flex;align-items:center;gap:12px;color:rgba(240,200,142,.72);font-size:13px;letter-spacing:.18em;
+}
+.slide-down-hint i.vline{display:block;width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--gold-call),transparent);animation:dropLine 2s infinite}
+@keyframes dropLine{0%{transform:scaleY(.4);transform-origin:top}100%{transform:scaleY(1)}}
+.hero-slide-dots{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.hero-slide-dots span{width:24px;height:3px;background:rgba(240,200,142,.28)}
+.hero-slide-dots span.active{background:var(--gold-call)}
+
+/* ===== PAGE 2：新闻资讯 ===== */
+.news-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:stretch}
+.news-feature{position:relative;border:1px solid var(--line-gold);background:#fff;padding:14px;display:flex;flex-direction:column}
+.news-feature-img{position:relative;overflow:hidden;flex:1;min-height:330px}
+.news-feature-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .8s var(--ease)}
+.news-feature:hover img{transform:scale(1.04)}
+.news-feature-cap{position:absolute;left:0;right:0;bottom:0;padding:36px 24px 20px;background:linear-gradient(transparent,rgba(20,16,12,.82));color:#fff}
+.news-feature-cap h3{font-family:var(--serif);font-size:22px;letter-spacing:.06em;font-weight:600}
+.news-feature-cap p{font-size:13px;color:rgba(255,255,255,.8);margin-top:6px}
+.news-list{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-gold);padding:8px 30px}
+.news-item{display:flex;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(178,130,71,.14);transition:padding-left .25s;cursor:pointer}
+.news-item:last-child{border-bottom:0}
+.news-item:hover{padding-left:6px}
+.news-date{flex:none;width:72px;text-align:center;border-right:1px solid var(--line-gold);padding-right:18px}
+.news-date b{display:block;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--red);line-height:1.1}
+.news-date span{display:block;font-size:12px;color:var(--gold);margin-top:4px;letter-spacing:.08em}
+.news-txt h4{font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.news-txt p{font-size:13px;color:var(--sub);margin-top:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.news-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:0 4px}
+
+/* ===== PAGE 3：黔信家族（产品矩阵） ===== */
+.family-bg-art{position:absolute;left:0;right:0;bottom:0;height:52%;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AciBbbgMMof62BxyytFc86eHnlh") center bottom/cover no-repeat;opacity:.13;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%);pointer-events:none}
+.family-tabs{display:flex;justify-content:center;gap:44px;margin-bottom:56px;border-bottom:1px solid var(--line-gold);max-width:680px;margin-left:auto;margin-right:auto}
+.ftab{padding:12px 4px 16px;font-size:17px;color:var(--sub);letter-spacing:.08em;position:relative;transition:color .25s}
+.ftab.is-active{color:var(--red);font-weight:600}
+.ftab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+.family-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.fam-item{
+  position:relative;text-align:center;padding:30px 20px 32px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(178,130,71,.18);transition:transform .4s var(--ease),box-shadow .4s,border-color .4s;display:flex;flex-direction:column;
+}
+.fam-item:hover{transform:translateY(-6px);border-color:rgba(178,130,71,.5);box-shadow:0 22px 44px rgba(120,90,45,.12);background:#fff}
+.fam-item[hidden]{display:none}
+.fam-tag{display:inline-block;font-size:11.5px;letter-spacing:.18em;color:var(--gold);border:1px solid rgba(178,130,71,.4);padding:3px 10px;margin:0 auto 22px}
+.fam-tag.high{background:var(--red);color:#fff;border-color:var(--red)}
+.fam-stage{height:270px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.fam-stage img{max-height:255px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 18px rgba(43,38,34,.18));transition:transform .6s var(--ease)}
+.fam-item:hover .fam-stage img{transform:translateY(-8px) scale(1.03)}
+/* 底部倒影，茅台家族同款 */
+.fam-reflect{height:44px;margin-top:-6px;display:flex;justify-content:center;pointer-events:none;overflow:hidden;opacity:.16;transform:scaleY(-1);-webkit-mask-image:linear-gradient(180deg,transparent 20%,#000 100%);mask-image:linear-gradient(180deg,transparent 20%,#000 100%)}
+.fam-reflect img{max-height:250px;width:auto;object-fit:contain}
+.fam-name{font-size:21px;font-weight:700;font-family:var(--serif);color:var(--ink);margin-top:14px;letter-spacing:.04em;cursor:pointer}
+.fam-spec{font-size:12.5px;color:var(--sub);margin-top:6px;letter-spacing:.04em}
+.fam-price{margin-top:16px;color:var(--red);font-size:28px;font-weight:700;letter-spacing:-.01em}
+.fam-price small{font-size:13px;font-weight:400;color:var(--sub);margin-left:4px}
+.fam-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.family-note{text-align:center;font-size:12.5px;color:var(--sub);margin-top:40px}
+/* 高端宣传片预留位 */
+.film-slot-wrap{max-width:1080px;margin-left:auto;margin-right:auto}
+.film-slot{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid rgba(178,130,71,.5);overflow:hidden;box-shadow:0 26px 60px rgba(43,38,34,.18)}
+.film-slot video{width:100%;height:100%;object-fit:cover;display:block}
+.film-poster{position:absolute;inset:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold-call);background:linear-gradient(90deg,rgba(10,8,6,.35),rgba(10,8,6,.1)),url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ls8Pbur7VoL0Zpxck8KcErY6nKb") center/cover no-repeat;transition:opacity .4s}
+.film-poster::after{content:"";position:absolute;inset:14px;border:1px solid rgba(240,200,142,.28);pointer-events:none}
+.film-poster:hover .film-play-icon{background:rgba(194,53,42,.92);border-color:var(--red);transform:scale(1.06)}
+.film-play-icon{width:84px;height:84px;border-radius:50%;border:1.5px solid var(--gold-call);background:rgba(20,14,8,.5);display:flex;align-items:center;justify-content:center;padding-left:6px;transition:all .3s;position:relative;z-index:2}
+.film-poster-title{font-family:var(--serif);font-size:clamp(22px,3vw,36px);letter-spacing:.22em;margin-top:24px;color:var(--gold-call);text-shadow:0 4px 20px rgba(0,0,0,.6);position:relative;z-index:2}
+.film-poster-sub{font-size:13px;letter-spacing:.24em;color:#e8d9bf;margin-top:10px;position:relative;z-index:2}
+
+/* ===== PAGE 4：企业定制（暗金质感） ===== */
+.custom-dark{background:#16110e;color:#f3eadc;position:relative}
+.custom-bg{position:absolute;inset:0;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AciBbbgMMof62BxyytFc86eHnlh") center/cover no-repeat;opacity:.1;pointer-events:none}
+.custom-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 75% 30%,rgba(178,130,71,.14),transparent 70%);pointer-events:none}
+.custom-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(32px,5vw,72px);align-items:start}
+.custom-lead{font-size:17px;line-height:1.9;color:#d5c8b6;font-weight:300}
+.custom-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;padding:24px 0;border-top:1px solid rgba(240,200,142,.22);border-bottom:1px solid rgba(240,200,142,.22)}
+.cstat b{display:block;font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold-call);line-height:1.1}
+.cstat span{display:block;font-size:12px;color:#bfae95;margin-top:8px;letter-spacing:.1em}
+.custom-steps{margin-top:34px;display:grid;gap:18px}
+.cstep{display:flex;gap:16px;align-items:flex-start}
+.cstep .num{font-family:var(--serif);font-size:22px;color:var(--gold-call);width:38px;height:38px;border:1px solid rgba(240,200,142,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.cstep h4{font-size:16.5px;color:#f5ebdc;font-weight:600}
+.cstep p{font-size:13.5px;color:#b9aa94;margin-top:4px;line-height:1.65}
+
+.cfg-card{background:#fbf8f1;color:var(--ink);border:1px solid rgba(178,130,71,.45);padding:clamp(22px,2.6vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative}
+.cfg-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(178,130,71,.2);pointer-events:none}
+.cfg-hd{text-align:center;margin-bottom:26px;position:relative}
+.cfg-hd h3{font-family:var(--serif);font-size:24px;color:var(--red);letter-spacing:.12em}
+.cfg-hd p{font-size:12px;color:var(--sub);letter-spacing:.16em;margin-top:4px}
+.cfg-label{font-size:13px;color:var(--sub);margin:20px 0 12px;display:flex;justify-content:space-between;letter-spacing:.06em}
+.cfg-label b{color:var(--red);font-weight:600}
+.spirit-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.spirit-btn{border:1px solid rgba(178,130,71,.32);background:#fff;padding:12px 4px;text-align:center;transition:all .25s;border-radius:2px}
+.spirit-btn .code{display:block;font-size:20px;font-weight:700;color:var(--ink);line-height:1.1}
+.spirit-btn .sp{display:block;font-size:12px;color:var(--gold);margin-top:6px;font-weight:600}
+.spirit-btn.is-active{background:var(--red);border-color:var(--red);box-shadow:0 6px 16px rgba(194,53,42,.22)}
+.spirit-btn.is-active .code,.spirit-btn.is-active .sp{color:#fff}
+.spirit-info{margin-top:14px;background:#f4efe4;padding:14px 18px;border-left:3px solid var(--gold);font-size:13.5px;color:#4b433a;line-height:1.7}
+.spirit-info b{color:var(--red);margin-right:8px}
+.scene-row{display:flex;gap:8px;flex-wrap:wrap}
+.scene-pill{padding:7px 14px;font-size:13px;border:1px solid rgba(178,130,71,.35);background:#fff;color:#5a5148;border-radius:2px;transition:all .2s}
+.scene-pill.is-active{background:var(--gold);border-color:var(--gold);color:#fff}
+.qty-ctrl{display:inline-flex;align-items:center;border:1px solid rgba(178,130,71,.4);background:#fff;border-radius:2px}
+.qty-ctrl button{width:36px;height:36px;font-size:18px;color:var(--gold)}
+.qty-ctrl input{width:72px;text-align:center;border:0;outline:none;font-size:15px;font-weight:600;background:transparent}
+.qty-hint{font-size:12.5px;color:var(--sub);margin-left:12px}
+.est-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(178,130,71,.25)}
+.est-row .lbl{font-size:13px;color:var(--sub)}
+.est-row .val{font-size:32px;font-weight:700;color:var(--red);margin-top:2px;line-height:1.2}
+.est-row .note{font-size:11.5px;color:var(--sub);max-width:210px;text-align:right;line-height:1.55}
+.cfg-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.cfg-btns .btn{flex:1}
+.cfg-tip{font-size:11.5px;color:var(--sub);margin-top:14px;line-height:1.65}
+
+/* ===== PAGE 5：核心产区与酒体储备 ===== */
+.origin-hero{position:relative;padding:0;height:62vh;min-height:440px;overflow:hidden;background:#000}
+.origin-hero img{width:100%;height:100%;object-fit:cover}
+.origin-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.62))}
+.origin-hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 56px;text-align:center;color:#fff}
+.origin-hero-txt h3{font-family:var(--serif);font-size:clamp(30px,4.2vw,52px);letter-spacing:.18em;color:var(--gold-call)}
+.origin-hero-txt p{font-size:15px;letter-spacing:.24em;color:#efe6d8;margin-top:14px}
+.origin-body{background:var(--cream);padding:80px 24px 110px}
+.origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.origin-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.onum{background:#fff;border:1px solid var(--line-gold);padding:26px 24px;text-align:center}
+.onum b{display:block;font-family:var(--serif);font-size:40px;color:var(--gold);font-weight:700}
+.onum span{display:block;font-size:13px;color:var(--sub);margin-top:8px;letter-spacing:.1em}
+.origin-copy h3{font-family:var(--serif);font-size:clamp(26px,3vw,38px);color:var(--ink);line-height:1.4;letter-spacing:.06em}
+.origin-copy p{font-size:15.5px;color:#4d453d;line-height:1.95;margin-top:20px}
+.trademark-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.trademark-chips span{border:1px solid rgba(194,53,42,.3);color:var(--red);background:rgba(194,53,42,.04);padding:6px 14px;font-size:13px;font-family:var(--serif);letter-spacing:.08em;border-radius:2px}
+
+/* ===== PAGE 6：酿造工艺 + 企业文化竖排 ===== */
+.craft-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.cn-card{background:#fff;border:1px solid var(--line-gold);padding:32px 20px;text-align:center;position:relative;transition:all .3s}
+.cn-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.cn-card .n{font-family:var(--serif);font-size:64px;font-weight:700;color:var(--gold);line-height:1}
+.cn-card h4{font-size:19px;color:var(--ink);margin-top:18px;font-family:var(--serif);letter-spacing:.1em}
+.cn-card p{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.7}
+.craft-subline{text-align:center;margin-top:26px;color:var(--sub);font-size:14.5px;letter-spacing:.08em}
+
+.culture-band{margin-top:96px;border:1px solid var(--line-gold);background:#fdfbf7;padding:clamp(32px,5vw,64px) 24px;position:relative;overflow:hidden}
+.culture-band::before{content:"";position:absolute;right:-60px;top:-40px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(178,130,71,.08),transparent 70%);pointer-events:none}
+.culture-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.culture-motto .call{font-family:var(--call);font-size:clamp(44px,6vw,78px);color:var(--gold);line-height:1.2;letter-spacing:.06em}
+.culture-motto .sub{font-family:var(--serif);font-size:17px;color:var(--sub);letter-spacing:.34em;margin-top:16px}
+.culture-vcols{display:flex;gap:26px;direction:rtl;padding:10px 6px}
+.vcol{writing-mode:vertical-rl;font-family:var(--kai);font-size:20px;letter-spacing:.26em;color:#3b332c;padding-left:18px;border-left:1px solid rgba(178,130,71,.28);line-height:1.6;height:250px}
+.vcol:first-child{border-left:0}
+
+/* ===== PAGE 7：购酒与联系 ===== */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:start}
+.contact-card{background:#fff;border:1px solid var(--line-gold);padding:36px}
+.contact-card h3{font-family:var(--serif);font-size:22px;color:var(--red);letter-spacing:.06em;margin-bottom:22px}
+.info-dl{display:grid;grid-template-columns:86px 1fr;gap:14px 18px;font-size:14.5px}
+.info-dl dt{color:var(--sub)}
+.info-dl dd{color:var(--ink);font-weight:500}
+.step-flow{margin-top:30px;padding-top:24px;border-top:1px solid var(--line-gold)}
+.step-flow h4{font-size:15px;color:var(--gold);margin-bottom:12px;letter-spacing:.1em}
+.step-flow ol{padding-left:20px;font-size:13.5px;color:var(--sub);line-height:2}
+.form-box{background:#fff;border:1px solid var(--line-gold);padding:36px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--sub);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1px solid rgba(178,130,71,.32);background:#fdfbf7;font-size:15px;color:var(--ink);border-radius:2px;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold);background:#fff}
+.field textarea{min-height:86px;resize:vertical}
+.form-box .btn{width:100%}
+.form-ok{display:none;margin-top:16px;padding:14px;background:rgba(26,127,69,.08);color:#1a7f45;font-size:13.5px;border-radius:2px;line-height:1.7}
+.form-ok.show{display:block}
+.form-ok button{color:var(--red);font-weight:600;text-decoration:underline;margin-left:8px}
+
+/* ===== 页脚（金色山水剪影带 + 深棕底） ===== */
+.footer-land{display:block;width:100%;height:120px;color:var(--gold);background:var(--cream)}
+.footer{background:#231c15;color:#c8b797;padding:48px 24px 32px;font-size:13px}
+.footer-inner{max-width:1220px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(240,200,142,.16)}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap}
+.footer-links a{color:#d8c7ab}
+.footer-links a:hover{color:var(--gold-call)}
+.footer-note{margin-top:22px;line-height:1.85;color:#9c8c74;max-width:980px;font-size:12.5px}
+.footer-bottom{margin-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#8c7d66}
+.age-pill{border:1px solid rgba(240,200,142,.32);padding:4px 12px;border-radius:2px;color:var(--gold-call);font-size:11.5px;letter-spacing:.08em}
+
+/* ===== 购物袋抽屉 & 弹窗（国风红金） ===== */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(20,15,10,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:210;background:var(--cream);transform:translateX(102%);transition:transform .4s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:2px solid var(--gold);background:#fff}
+.drawer-head h3{font-family:var(--serif);font-size:21px;color:var(--red);letter-spacing:.1em}
+.close-x{font-size:28px;line-height:1;width:32px;height:32px;color:var(--sub)}
+.drawer-body{flex:1;overflow-y:auto;padding:12px 24px}
+.cart-empty{text-align:center;color:var(--sub);padding:64px 10px;font-size:14.5px}
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-gold)}
+.ci-img{width:68px;height:82px;background:#fff;border:1px solid rgba(178,130,71,.22);display:flex;align-items:center;justify-content:center;padding:6px;flex:none}
+.ci-img img{max-height:100%;width:auto;object-fit:contain}
+.ci-info{flex:1;min-width:0}
+.ci-info h4{font-size:14.5px;font-weight:600}
+.ci-spec{font-size:12px;color:var(--sub);margin-top:2px}
+.ci-ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ci-qty{display:inline-flex;align-items:center;border:1px solid rgba(178,130,71,.35);background:#fff}
+.ci-qty button{width:26px;height:25px;font-size:14px;color:var(--gold)}
+.ci-qty span{min-width:26px;text-align:center;font-size:12.5px;font-weight:600}
+.ci-price{font-size:14px;font-weight:700;color:var(--red)}
+.ci-del{font-size:11.5px;color:var(--sub);margin-left:8px;text-decoration:underline}
+.drawer-foot{padding:20px 24px 26px;border-top:1px solid var(--line-gold);background:#fff}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.cart-total b{font-size:26px;color:var(--red)}
+.cart-total span{font-size:13.5px;color:var(--sub)}
+.drawer-foot .btn{width:100%}
+
+.modal-wrap{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-wrap.show{opacity:1;pointer-events:auto}
+.modal-card{width:min(600px,100%);max-height:90vh;overflow-y:auto;background:var(--cream);border:1px solid var(--gold);border-radius:3px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.4);position:relative}
+.modal-card.wide{width:min(880px,100%)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.modal-head h3{font-family:var(--serif);font-size:25px;color:var(--red);font-weight:700}
+.modal-head p{font-size:13px;color:var(--sub);margin-top:5px}
+.detail-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:center}
+.detail-stage{background:#fff;border:1px solid var(--line-gold);padding:24px;text-align:center}
+.detail-stage img{margin:0 auto;max-height:330px;width:auto;object-fit:contain}
+.detail-info h4{font-family:var(--serif);font-size:28px;color:var(--ink)}
+.detail-info .dprice{font-size:32px;color:var(--red);font-weight:700;margin-top:10px}
+.detail-info .dprice small{font-size:13px;color:var(--sub);font-weight:400}
+.detail-info p{font-size:14.5px;color:#4d453d;line-height:1.85;margin-top:14px}
+.dspec-list{margin-top:16px;border-top:1px solid var(--line-gold)}
+.dspec-list div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(178,130,71,.14);font-size:13px}
+.dspec-list span{color:var(--sub)}
+
+.opt-label{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+.opt-group{margin-bottom:18px}
+.opt-pills{display:flex;gap:10px;flex-wrap:wrap}
+.opt-pill{padding:9px 18px;border:1px solid rgba(178,130,71,.4);background:#fff;font-size:14px;border-radius:2px}
+.opt-pill.is-active{border-color:var(--red);color:var(--red);background:rgba(194,53,42,.06);font-weight:600}
+.modal-sum{background:#f1ebdf;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;margin:16px 0 20px;border-left:3px solid var(--gold)}
+.pnum{font-size:26px;font-weight:700;color:var(--red)}
+.ok-btns{display:grid;gap:10px}
+.ok-btns .btn{width:100%}
+.secondary-btn{display:block;width:100%;text-align:center;padding:11px;border:1px solid rgba(178,130,71,.45);background:#fff;color:var(--ink);font-size:14px;border-radius:2px}
+.order-ok{text-align:center}
+.ok-badge{width:60px;height:60px;border-radius:50%;background:rgba(194,53,42,.1);color:var(--red);display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:28px;font-weight:700}
+.order-no{display:inline-block;margin:8px 0 14px;padding:5px 14px;background:#efe8db;color:var(--sub);font-size:13px;letter-spacing:.05em}
+.order-box{text-align:left;background:#f1ebdf;padding:16px;font-size:13px;line-height:1.8;white-space:pre-wrap;color:#333;max-height:220px;overflow:auto}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);z-index:300;background:rgba(35,28,21,.94);color:var(--gold-call);border:1px solid rgba(240,200,142,.4);padding:11px 24px;border-radius:2px;font-size:14px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:all .3s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1200px){
+  .main-nav > ul{gap:0}
+  .nav-item > a{padding:8px 12px;font-size:15.5px}
+  .family-grid{grid-template-columns:repeat(2,1fr)}
+  .spirit-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;text-align:left}
+  .hero-right{text-align:left;padding:28px 0 0 4px}
+  .hero-right .hero-calli{font-size:clamp(58px,12vw,96px)}
+  .news-grid,.custom-layout,.origin-grid,.contact-grid{grid-template-columns:1fr}
+  .craft-nums{grid-template-columns:repeat(3,1fr)}
+  .culture-grid{grid-template-columns:1fr}
+  .fp-nav{display:none}
+}
+@media (max-width:960px){
+  :root{--nav-h:66px}
+  .main-nav{display:none}
+  .menu-btn{display:block}
+  .buy-link{display:none}
+  .brand-txt .cn{font-size:20px}
+  .brand-emblem{width:38px;height:38px;font-size:19px}
+  .hero{padding-top:var(--nav-h)}
+  .hero-bg{inset:var(--nav-h) 0 0 0}
+  .hero-bg img{object-position:left center;opacity:.72}
+  .hero-inner{padding-bottom:90px}
+  .hero-company-cn{font-size:13px}
+  .hero-btns .btn{flex:1}
+  .slide-down-hint{left:24px;bottom:20px}
+  .section{padding:80px 20px}
+  .ornament{width:64px}
+  h2.sec-title{font-size:26px}
+  .sec-title-wrap{gap:10px}
+  .sec-head{margin-bottom:44px}
+  .family-tabs{gap:20px;overflow-x:auto;justify-content:flex-start}
+  .ftab{white-space:nowrap;font-size:15px}
+  .detail-grid{grid-template-columns:1fr}
+  .culture-vcols{gap:12px;overflow-x:auto}
+  .vcol{font-size:16px;height:210px;padding-left:10px}
+}
+@media (max-width:600px){
+  .family-grid{grid-template-columns:1fr}
+  .craft-nums{grid-template-columns:repeat(2,1fr)}
+  .craft-nums .cn-card:last-child{grid-column:span 2}
+  .spirit-grid{grid-template-columns:repeat(3,1fr)}
+  .news-list{padding:4px 18px}
+  .news-item{gap:14px}
+  .news-date{width:60px;padding-right:10px}
+  .news-date b{font-size:20px}
+  .est-row{flex-direction:column;align-items:flex-start}
+  .est-row .note{text-align:left}
+  .cfg-btns{flex-direction:column}
+  .contact-card,.form-box{padding:24px 20px}
+  .modal-card{padding:24px 18px}
+  .info-dl{grid-template-columns:76px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG 图标定义（祥云门楼纹饰） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="cloudGate">
+      <path d="M0 32 H18 C18 26 26 26 26 22 C26 18 32 18 33 21 C35 16 44 16 45 22 C48 21 52 24 51 27 H64 V32 H96 M4 34 H64 M12 32 V20 H54 V32 M8 20 H58 M16 16 H50 M22 16 L34 8 L46 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="34" cy="4" r="1.8" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="top-nav" id="topNav">
+  <div class="nav-inner">
+    <a class="brand" href="#page1" aria-label="黔信酒业首页">
+      <span class="brand-emblem">黔</span>
+      <span class="brand-txt">
+        <div class="cn">黔信酒业</div>
+        <div class="en">Guizhou Renhuai Qianxin Liquor</div>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <ul>
+        <li class="nav-item"><a href="#page1">首页</a></li>
+        <li class="nav-item">
+          <a href="#origin">关于我们</a>
+          <ul class="dropdown">
+            <li><a href="#origin">产区与公司介绍</a></li>
+            <li><a href="#strength">千吨酒体储备</a></li>
+            <li><a href="#culture">企业文化理念</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#page3">黔信家族</a>
+          <ul class="dropdown">
+            <li><a href="#page3" data-nav-filter="high">高端臻藏 · 玺台御品</a></li>
+            <li><a href="#page3" data-nav-filter="mid">中端经典系列</a></li>
+            <li><a href="#page3" data-nav-filter="all">查看全部产品</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#page4">企业定制</a>
+          <ul class="dropdown">
+            <li><a href="#page4">定制酒体选择</a></li>
+            <li><a href="#customCfg">在线定制询价</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="#craft">酿造工艺</a></li>
+        <li class="nav-item"><a href="#contact">购酒与联系</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartOpenBtn" aria-label="购物袋">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="buy-link" href="#page3">在线购酒</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="菜单"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#page1">首页</a>
+  <a href="#page3">黔信家族（产品中心）</a>
+  <a href="#page4">企业定制酒</a>
+  <a href="#origin">产区与酒厂实力</a>
+  <a href="#craft">酿造工艺与文化</a>
+  <a href="#contact">购酒与联系我们</a>
+</div>
+
+<!-- 右侧满屏圆点导航 -->
+<aside class="fp-nav" id="fpNav" aria-label="页面快速导航">
+  <ul>
+    <li><a href="#page1" data-sec="page1" class="active" data-label="首屏 · 品牌主视觉"></a></li>
+    <li><a href="#news" data-sec="news" data-label="新闻资讯"></a></li>
+    <li><a href="#page3" data-sec="page3" data-label="黔信家族"></a></li>
+    <li><a href="#page4" data-sec="page4" data-label="企业定制酒"></a></li>
+    <li><a href="#origin" data-sec="origin" data-label="核心产区与酒体储备"></a></li>
+    <li><a href="#craft" data-sec="craft" data-label="酿造工艺与文化"></a></li>
+    <li><a href="#contact" data-sec="contact" data-label="购酒与联系"></a></li>
+  </ul>
+</aside>
+
+<main>
+
+<!-- ===== PAGE 1：首屏酒浪 ===== -->
+<section class="hero" id="page1" data-dark="1">
+  <div class="hero-bg">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ls8Pbur7VoL0Zpxck8KcErY6nKb" alt="酱香白酒酒浪 金色飞溅" fetchpriority="high">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-company-cn">贵州省仁怀市黔信酒业有限公司</p>
+      <p class="hero-company-en">Guizhou Renhuai Qianxin Liquor Industry Co., Ltd.</p>
+      <div class="hero-badge-line"></div>
+      <div class="hero-tags">
+        <span>茅台镇核心酿酒产区</span><span>酒体储备 1000 吨</span><span>传统大曲坤沙</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#page3">走进黔信家族</a>
+        <a class="btn btn-outline-light" href="#page4">企业定制酒</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <h1 class="hero-calli">酒香风正<small>以信致远</small></h1>
+      <p class="hero-slogan-sub">核心产区酿好酒 · 岁月陈香敬知音</p>
+    </div>
+  </div>
+  <div class="slide-down-hint"><i class="vline"></i><span>下滑查看更多</span></div>
+  <div class="hero-slide-dots"><span class="active"></span><span></span><span></span></div>
+</section>
+
+<!-- ===== PAGE 2：新闻资讯 ===== -->
+<section class="section paper" id="news" data-dark="0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-wrap">
+        <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        <h2 class="sec-title">新闻资讯</h2>
+        <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+      </div>
+      <p class="sec-sub">品 牌 动 态 · 官 方 资 讯</p>
+    </div>
+    <div class="news-grid">
+      <article class="news-feature reveal">
+        <div class="news-feature-img">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AciBbbgMMof62BxyytFc86eHnlh" alt="酱香产区版画 山水酿酒精粹" loading="lazy" style="position:relative">
+          <div class="news-feature-cap">
+            <h3>扎根茅台镇核心产区，以信酿酱香</h3>
+            <p>依托赤水河生态河谷与千吨酒体储备，打造高性价比酱香品牌矩阵</p>
+          </div>
+        </div>
+      </article>
+      <div class="reveal" data-delay="1">
+        <div class="news-list">
+          <a class="news-item" href="#xitai-detail" data-open-detail="xitai">
+            <div class="news-date"><b>899</b><span>高端臻藏</span></div>
+            <div class="news-txt">
+              <h4>玺台御品 · 珍藏版 V001 上市发布，官方参考价 ¥899/瓶</h4>
+              <p>玄黑浮雕瓷瓶，GB/T 26760-2011（优级）酱香型白酒，53%vol，500mL。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#page3">
+            <div class="news-date"><b>599</b><span>中端经典</span></div>
+            <div class="news-txt">
+              <h4>京畿神韵、黔信坊贵宾接待酒、聚团圆三款中端产品全面上架</h4>
+              <p>统一官方参考零售价 ¥599/瓶，覆盖家宴、商务接待与节庆送礼场景。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#page4">
+            <div class="news-date"><b>定制</b><span>企业服务</span></div>
+            <div class="news-txt">
+              <h4>企业定制酒体矩阵开放：G1 / G2 / G3 / M1 / M2 / 21 可选</h4>
+              <p>酒体单价 80 元至 380 元梯度分明，支持企业 Logo、婚宴及封坛定制。</p>
+            </div>
+          </a>
+          <a class="news-item" href="#origin">
+            <div class="news-date"><b>1000</b><span>吨酒体</span></div>
+            <div class="news-txt">
+              <h4>黔信酒业强化产区供应链建设，酒体储备规模达 1000 吨</h4>
+              <p>立足茅台镇核心酿酒产区，以充足酒体储备保障品质与交付稳定。</p>
+            </div>
+          </a>
+        </div>
+        <div class="news-foot">
+          <span style="font-size:12.5px;color:var(--sub)">以上价格为品牌参考零售价，实际成交以订单确认为准</span>
+          <a class="more-link" href="#contact">购酒咨询 &gt;&gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 3：黔信家族 ===== -->
+<section class="section cream2" id="page3" data-dark="0">
+  <div class="family-bg-art"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-wrap">
+        <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        <h2 class="sec-title">黔信家族</h2>
+        <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+      </div>
+      <p class="sec-sub">家 族 系 列 产 品 · 匠 心 酿 造</p>
+    </div>
+
+    <div class="family-tabs" id="familyTabs" role="tablist" aria-label="产品档次筛选">
+      <button class="ftab is-active" data-filter="all">全部产品</button>
+      <button class="ftab" data-filter="high">高端臻藏 · ¥899</button>
+      <button class="ftab" data-filter="mid">中端经典 · ¥599</button>
+    </div>
+
+    <div class="family-grid">
+      <!-- 玺台御品（高端） -->
+      <article class="fam-item reveal" data-tier="high" data-id="xitai">
+        <span class="fam-tag high">高端臻藏</span>
+        <div class="fam-stage" data-open-detail="xitai">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ItVsbRBOdoVlKAxyrfCcF7F7n8b" alt="玺台御品 V001 珍藏版" data-card-img="xitai">
+        </div>
+        <div class="fam-reflect" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ItVsbRBOdoVlKAxyrfCcF7F7n8b" alt=""></div>
+        <h3 class="fam-name" data-open-detail="xitai">玺台御品 · V001</h3>
+        <p class="fam-spec">珍藏版 · 53%vol · 500mL · 酱香型</p>
+        <div class="fam-price">¥899<small>/ 瓶</small></div>
+        <div class="fam-btns">
+          <button class="btn btn-outline btn-sm" data-open-detail="xitai">产品详情</button>
+          <button class="btn btn-red btn-sm" data-buy="xitai">购买</button>
+        </div>
+      </article>
+
+      <!-- 京畿神韵（中端） -->
+      <article class="fam-item reveal" data-tier="mid" data-id="jingji" data-delay="1">
+        <span class="fam-tag">中端经典</span>
+        <div class="fam-stage" data-open-detail="jingji">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJwcbo0AgoPgnRxgHp4cLEOSnWh" alt="京畿神韵 酱香型白酒" data-card-img="jingji" loading="lazy">
+        </div>
+        <div class="fam-reflect" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJwcbo0AgoPgnRxgHp4cLEOSnWh" alt="" loading="lazy"></div>
+        <h3 class="fam-name" data-open-detail="jingji">京畿神韵</h3>
+        <p class="fam-spec">酱香型白酒 · 53%vol · 500mL</p>
+        <div class="fam-price">¥599<small>/ 瓶</small></div>
+        <div class="fam-btns">
+          <button class="btn btn-outline btn-sm" data-open-detail="jingji">产品详情</button>
+          <button class="btn btn-red btn-sm" data-buy="jingji">购买</button>
+        </div>
+      </article>
+
+      <!-- 黔信坊贵宾接待酒（中端） -->
+      <article class="fam-item reveal" data-tier="mid" data-id="guibin" data-delay="2">
+        <span class="fam-tag">中端经典</span>
+        <div class="fam-stage" data-open-detail="guibin">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CIvTboEn3oWE6XxM3cWcgpqLnug" alt="黔信坊贵宾接待酒" data-card-img="guibin" loading="lazy">
+        </div>
+        <div class="fam-reflect" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CIvTboEn3oWE6XxM3cWcgpqLnug" alt="" loading="lazy"></div>
+        <h3 class="fam-name" data-open-detail="guibin">黔信坊贵宾接待酒</h3>
+        <p class="fam-spec">酱香型白酒 · 50%vol · 500mL</p>
+        <div class="fam-price">¥599<small>/ 瓶</small></div>
+        <div class="fam-btns">
+          <button class="btn btn-outline btn-sm" data-open-detail="guibin">产品详情</button>
+          <button class="btn btn-red btn-sm" data-buy="guibin">购买</button>
+        </div>
+      </article>
+
+      <!-- 聚团圆（中端） -->
+      <article class="fam-item reveal" data-tier="mid" data-id="jty" data-delay="3">
+        <span class="fam-tag">中端经典</span>
+        <div class="fam-stage" data-open-detail="jty">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3Q4bxKjHoeZonxheKYcjdLEnFg" alt="黔信聚团圆 酱香型白酒" data-card-img="jty" loading="lazy">
+        </div>
+        <div class="fam-reflect" aria-hidden="true"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3Q4bxKjHoeZonxheKYcjdLEnFg" alt="" loading="lazy"></div>
+        <h3 class="fam-name" data-open-detail="jty">黔信 · 聚团圆</h3>
+        <p class="fam-spec">酱香型白酒 · 53%vol · 500mL</p>
+        <div class="fam-price">¥599<small>/ 瓶</small></div>
+        <div class="fam-btns">
+          <button class="btn btn-outline btn-sm" data-open-detail="jty">产品详情</button>
+          <button class="btn btn-red btn-sm" data-buy="jty">购买</button>
+        </div>
+      </article>
+    </div>
+    <p class="family-note">点击产品图片可查看详细介绍与规格参数。整箱（6 瓶）购买及团购优惠请在下单时选择或电话咨询。</p>
+
+    <!-- 高端产品品牌宣传片预留位（填入 SITE_CONFIG.VIDEO_URL 即可直接播放） -->
+    <div class="film-slot-wrap reveal" style="margin-top:72px">
+      <div class="sec-head" style="margin-bottom:32px">
+        <div class="sec-title-wrap">
+          <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+          <h2 class="sec-title" style="font-size:28px">高端臻藏 · 影像志</h2>
+          <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        </div>
+        <p class="sec-sub">玺 台 御 品 V001 · 品 牌 宣 传 片</p>
+      </div>
+      <div class="film-slot" id="filmSlot">
+        <div class="film-poster" id="filmPoster" role="button" tabindex="0" aria-label="播放玺台御品品牌宣传片">
+          <div class="film-play-icon">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="#f0c88e"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </div>
+          <p class="film-poster-title">玺台御品 · 岁月沉香</p>
+          <p class="film-poster-sub" id="filmPosterSub">点击播放品牌宣传片</p>
+        </div>
+        <video id="brandVideo" controls playsinline preload="metadata" style="display:none"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 4：企业定制 ===== -->
+<section class="section custom-dark" id="page4" data-dark="1">
+  <div class="custom-bg"></div>
+  <div class="wrap">
+    <div class="sec-head light reveal">
+      <div class="sec-title-wrap">
+        <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        <h2 class="sec-title">企业定制酒</h2>
+        <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+      </div>
+      <p class="sec-sub">千 吨 酒 体 储 备 · 一 站 式 专 属 定 制</p>
+    </div>
+
+    <div class="custom-layout">
+      <div class="reveal">
+        <p class="custom-lead">黔信酒业扎根茅台镇核心酿酒产区，以 <b style="color:var(--gold-call);font-weight:600">1000 吨酒体储备</b> 为依托，为企业、商会、宗亲及婚庆宴席提供专属酱香酒定制。从酒体等级到瓶身、外盒、手提袋设计，打造独属于您的文化名片。</p>
+        <div class="custom-stats">
+          <div class="cstat"><b>1000<i style="font-style:normal;font-size:.55em">吨</i></b><span>酒体储备</span></div>
+          <div class="cstat"><b>6 款</b><span>标准酒体编号</span></div>
+          <div class="cstat"><b>全案</b><span>包装定制设计</span></div>
+        </div>
+        <div class="custom-steps">
+          <div class="cstep"><div class="num">壹</div><div><h4>选定酒体，确认口感</h4><p>从 G1、G2、G3、M1、M2、21 等酒体中选定预算与风格，支持先寄酒样品评。</p></div></div>
+          <div class="cstep"><div class="num">贰</div><div><h4>定制瓶型与包装</h4><p>融入企业 Logo、商号、姓氏或婚庆字样，设计专属外盒、瓶标与外箱。</p></div></div>
+          <div class="cstep"><div class="num">叁</div><div><h4>打样确认，批量灌装</h4><p>确认包装样品与酒体一致后安排灌装、检验与包装出厂，批次口感稳定。</p></div></div>
+          <div class="cstep"><div class="num">肆</div><div><h4>物流配送与售后</h4><p>按约定时间发往指定收货地，长期合作客户可享受优先排产与持续供货。</p></div></div>
+        </div>
+      </div>
+
+      <!-- 定制酒体选配器 -->
+      <div class="cfg-card reveal" id="customCfg" data-delay="1">
+        <div class="cfg-hd">
+          <h3>定制酒体在线选配</h3>
+          <p>QIANKXIN CUSTOM · 酒 体 自 助 估 算</p>
+        </div>
+        <div class="cfg-label"><span>01 · 选择酒体编号</span><b id="cfgCodeLabel">当前：G1</b></div>
+        <div class="spirit-grid" id="spiritGrid"></div>
+        <div class="spirit-info" id="sdText"><b>G1 · 入门口粮</b>酱香纯正、入口干净，适合员工福利与日常接待。</div>
+
+        <div class="cfg-label"><span>02 · 定制用途</span></div>
+        <div class="scene-row" id="sceneRow">
+          <button type="button" class="scene-pill is-active" data-scene="企业商务定制">企业商务</button>
+          <button type="button" class="scene-pill" data-scene="婚宴 / 寿宴定制">婚宴 / 寿宴</button>
+          <button type="button" class="scene-pill" data-scene="姓氏 / 宗亲定制">姓氏 / 宗亲</button>
+          <button type="button" class="scene-pill" data-scene="封坛纪念 / 收藏">封坛纪念</button>
+        </div>
+
+        <div class="cfg-label"><span>03 · 预计定制数量</span></div>
+        <div>
+          <span class="qty-ctrl">
+            <button type="button" id="qtyMinus">−</button>
+            <input id="qtyInput" type="number" min="1" value="60" inputmode="numeric">
+            <button type="button" id="qtyPlus">+</button>
+          </span>
+          <span class="qty-hint">瓶（约 <span id="qtyBoxes">10</span> 箱，按 6 瓶/箱估算）</span>
+        </div>
+
+        <div class="est-row">
+          <div>
+            <div class="lbl">预估酒体费用（单价 × 瓶数）</div>
+            <div class="val" id="cfgEst">¥4,800</div>
+          </div>
+          <p class="note">仅含酒体费用，不含瓶体、包装、定制设计及物流费用</p>
+        </div>
+        <div class="cfg-btns">
+          <button class="btn btn-red" id="cfgInquiryBtn">提交定制询价</button>
+          <button class="btn btn-outline" id="cfgCopyBtn">复制定制方案</button>
+        </div>
+        <p class="cfg-tip">* 页面所示酒体价格为选型参考价（80 / 120 / 380 / 160 / 180 元梯度），具体计价单位、起订量及批次报价以正式报价单为准；21 号酒体价格面议。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 5：产区与酒体储备 ===== -->
+<section id="origin" data-dark="0" style="background:var(--cream)">
+  <div class="origin-hero">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T8CMbQowVodfWqxL67EcSg0Sn5d" alt="赤水河谷 茅台镇核心产区" loading="lazy">
+    <div class="origin-hero-txt">
+      <h3>茅台镇核心酿酒产区</h3>
+      <p>赤水河畔 · 紫红土壤 · 红缨子糯高粱 · 微生物富集河谷</p>
+    </div>
+  </div>
+  <div class="origin-body" id="strength">
+    <div class="wrap origin-grid">
+      <div class="origin-copy reveal">
+        <p style="font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:14px">关于黔信 · 酒厂实力</p>
+        <h3>扎根仁怀核心产区，<br>以千吨酒体酿岁月沉香。</h3>
+        <p>贵州省仁怀市黔信酒业有限公司成立于 2012 年，坐落于贵州省仁怀市盐津街道盐津社区，是一家专注于酱香型白酒品牌运营、企业定制与酒类销售的企业。酒厂地处茅台镇核心酿酒产区，共享赤水河谷得天独厚的气候、水源、微生物环境与传统大曲坤沙酿造技艺。</p>
+        <p>公司目前酒体储备达 <b style="color:var(--red)">1000 吨</b>，旗下拥有「黔信坊」「玺台御品」「酱玺台」等注册商标。充足的在库酒体既是品质的稳定器，也是承接大批量企业定制与封坛业务的底气所在。</p>
+        <div class="trademark-chips">
+          <span>黔信坊</span><span>玺台御品</span><span>酱玺台</span><span>黔信坊壹酱</span><span>黔信坊圆宴</span>
+        </div>
+      </div>
+      <div class="origin-nums reveal" data-delay="1">
+        <div class="onum"><b>2012</b><span>公司成立年份</span></div>
+        <div class="onum"><b>1000<i style="font-style:normal;font-size:.5em">吨</i></b><span>酒体储备规模</span></div>
+        <div class="onum"><b>核心</b><span>茅台镇核心酿酒产区</span></div>
+        <div class="onum"><b>10 枚</b><span>名下商标布局</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 6：酿造工艺 + 企业文化 ===== -->
+<section class="section cream2" id="craft" data-dark="0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-wrap">
+        <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        <h2 class="sec-title">酿造工艺</h2>
+        <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+      </div>
+      <p class="sec-sub">传 统 大 曲 坤 沙 · 12987 工 艺</p>
+    </div>
+
+    <div class="craft-nums">
+      <div class="cn-card reveal"><div class="n">1</div><h4>一年周期</h4><p>一年一个完整生产周期，顺应四时自然节令，不赶工、不速成。</p></div>
+      <div class="cn-card reveal" data-delay="1"><div class="n">2</div><h4>两次投料</h4><p>重阳下沙、造沙投料，选用皮厚耐蒸煮的红缨子糯高粱整粒入酿。</p></div>
+      <div class="cn-card reveal" data-delay="1"><div class="n">9</div><h4>九次蒸煮</h4><p>同一批高粱经历九次高温蒸煮，淀粉与香气层层释放。</p></div>
+      <div class="cn-card reveal" data-delay="2"><div class="n">8</div><h4>八次发酵</h4><p>高温堆积与入窖发酵交替进行，微生物赋予酱香复合香气。</p></div>
+      <div class="cn-card reveal" data-delay="2"><div class="n">7</div><h4>七次取酒</h4><p>七个轮次基酒风味各异，陶坛陈贮后由勾调师精心调和。</p></div>
+    </div>
+    <p class="craft-subline">高温制曲 · 高温堆积发酵 · 高温馏酒 ｜ 用曲多 · 轮次多 · 耗粮多 ｜ 不添加外来香精香料</p>
+
+    <!-- 企业文化（茅台官网竖排版式） -->
+    <div class="culture-band" id="culture">
+      <div class="culture-grid">
+        <div class="culture-motto reveal">
+          <p class="call">中国黔信<br>酿造美好生活</p>
+          <p class="sub">诚 信 立 企 · 匠 心 传 承</p>
+          <div style="margin-top:28px"><a class="more-link" href="#contact">了解企业定制与合作 &gt;&gt;</a></div>
+        </div>
+        <div class="culture-vcols reveal" data-delay="1">
+          <div class="vcol">顺天应时 道法自然</div>
+          <div class="vcol">端午制曲 重阳下沙</div>
+          <div class="vcol">天人共酿 格物致知</div>
+          <div class="vcol">守正创新 惟精惟一</div>
+          <div class="vcol">质量为魂 以信立企</div>
+          <div class="vcol">酱香黔信 匠心传承</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE 7：购酒与联系 ===== -->
+<section class="section paper" id="contact" data-dark="0" style="border-top:1px solid var(--line-gold)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title-wrap">
+        <svg class="ornament" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+        <h2 class="sec-title">购酒与联系</h2>
+        <svg class="ornament flip" viewBox="0 0 100 40"><use href="#cloudGate"/></svg>
+      </div>
+      <p class="sec-sub">官 方 直 销 · 全 国 发 货</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>贵州省仁怀市黔信酒业有限公司</h3>
+        <dl class="info-dl">
+          <dt>订购热线</dt><dd><a href="tel:085122220233" style="color:var(--red);font-weight:700">0851-22220233</a></dd>
+          <dt>公司地址</dt><dd>贵州省仁怀市盐津街道盐津社区（桐梓湾组）</dd>
+          <dt>核心产区</dt><dd>贵州茅台镇核心酿酒产区</dd>
+          <dt>酒体储备</dt><dd>1000 吨</dd>
+          <dt>主营产品</dt><dd>玺台御品、京畿神韵、贵宾接待酒、聚团圆及企业定制酒</dd>
+        </dl>
+        <div class="step-flow">
+          <h4>在线订购流程</h4>
+          <ol>
+            <li>在「黔信家族」挑选酒款并点击「购买」，或加入购物袋。</li>
+            <li>选择单瓶或整箱（6 瓶），填写收货信息并提交。</li>
+            <li>系统生成订单单号，点击「一键复制订单内容」发送给酒厂核对。</li>
+            <li>酒厂确认库存、运费与货款后安排打包发货。</li>
+          </ol>
+        </div>
+      </div>
+      <div class="form-box reveal" data-delay="1">
+        <form id="inquiryForm" novalidate>
+          <div class="field"><label>您的称呼 *</label><input name="name" type="text" placeholder="请输入称呼" required></div>
+          <div class="field"><label>联系电话 *</label><input name="phone" type="tel" placeholder="11 位手机号码" required></div>
+          <div class="field"><label>意向产品</label>
+            <select name="need">
+              <option>玺台御品 V001（高端 ¥899/瓶）</option>
+              <option>京畿神韵（中端 ¥599/瓶）</option>
+              <option>黔信坊贵宾接待酒（中端 ¥599/瓶）</option>
+              <option>黔信 · 聚团圆（中端 ¥599/瓶）</option>
+              <option>企业定制酒（G1 / G2 / G3 / M1 / M2 / 21）</option>
+              <option>经销代理 / 批量采购</option>
+            </select>
+          </div>
+          <div class="field"><label>备注留言</label><textarea name="msg" placeholder="需要订购的数量、用途或定制想法…"></textarea></div>
+          <button class="btn btn-red" type="submit">提交采购咨询</button>
+          <div class="form-ok" id="formOk"><span>咨询单已生成。</span><button type="button" id="copyInqBtn">一键复制发送</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 页脚金色山水剪影带 -->
+<svg class="footer-land" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <rect width="1440" height="120" fill="#f8f6f0"/>
+  <path d="M0 120 L0 92 Q80 78 140 88 T280 76 L310 60 L340 76 L420 70 Q520 40 640 80 T900 72 L930 46 L960 72 L1080 64 L1110 40 L1140 64 L1240 70 Q1340 52 1440 78 L1440 120 Z" fill="#c9a96c" opacity=".38"/>
+  <path d="M0 120 L0 108 Q180 94 360 106 T760 100 T1140 104 T1440 102 L1440 120 Z" fill="#b28247" opacity=".45"/>
+</svg>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="brand-emblem" style="width:40px;height:40px;font-size:20px">黔</span>
+        <div>
+          <div style="font-family:var(--serif);font-size:20px;color:var(--gold-call);letter-spacing:.14em">黔信酒业</div>
+          <div style="font-size:11px;letter-spacing:.14em;color:#9c8c74;margin-top:2px">贵州省仁怀市黔信酒业有限公司</div>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#page1">首页</a>
+        <a href="#origin">关于我们</a>
+        <a href="#page3">黔信家族</a>
+        <a href="#page4">企业定制</a>
+        <a href="#craft">酿造工艺</a>
+        <a href="#contact">购酒与联系</a>
+      </nav>
+    </div>
+    <p class="footer-note">温馨提示：过量饮酒有害健康，孕妇及未成年人不宜饮酒，酒后请勿驾驶。本站所示价格为参考零售价，大宗采购、企业定制及产品年份、度数、执行标准等详细信息以正式购销合同与实物标签为准。页面部分产区与版画素材为意境配图。</p>
+    <div class="footer-bottom">
+      <span>© 2026 贵州省仁怀市黔信酒业有限公司 版权所有</span>
+      <span class="age-pill">理性饮酒 · 未成年人禁止饮酒</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 购物袋抽屉 ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="购物袋">
+  <div class="drawer-head"><h3>我的购物袋</h3><button class="close-x" id="cartCloseBtn" aria-label="关闭">×</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span>合计（运费另计）</span><b id="cartTotal">¥0</b></div>
+    <button class="btn btn-red" id="checkoutBtn">去结算</button>
+  </div>
+</aside>
+
+<!-- ===== 产品详情弹窗 ===== -->
+<div class="modal-wrap" id="detailModal">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <div><h3>产品详情</h3><p id="detailKicker">黔信家族 · 产品参数与介绍</p></div>
+      <button class="close-x" data-close-modal aria-label="关闭">×</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-stage" id="detailImgWrap"></div>
+      <div class="detail-info">
+        <h4 id="detailName"></h4>
+        <div class="dprice"><span id="detailPrice"></span><small> / 瓶</small></div>
+        <p id="detailDesc"></p>
+        <div class="dspec-list" id="detailSpecs"></div>
+        <div class="ok-btns" style="margin-top:20px">
+          <button class="btn btn-red" id="detailBuyBtn">立即购买</button>
+          <button class="secondary-btn" id="detailAddBtn">加入购物袋</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 购买弹窗 ===== -->
+<div class="modal-wrap" id="buyModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3 id="buyTitle">购买产品</h3><p id="buySub"></p></div>
+      <button class="close-x" data-close-modal aria-label="关闭">×</button>
+    </div>
+    <div class="opt-group">
+      <span class="opt-label">包装规格</span>
+      <div class="opt-pills" id="buyPackOpts">
+        <button class="opt-pill is-active" data-pack="1">单瓶（礼盒装 1 瓶）</button>
+        <button class="opt-pill" data-pack="6">整箱（6 瓶）</button>
+      </div>
+    </div>
+    <div class="opt-group">
+      <span class="opt-label">数量（按所选规格件数）</span>
+      <span class="qty-ctrl">
+        <button type="button" id="buyQtyMinus">−</button>
+        <input id="buyQtyInput" type="number" min="1" value="1" inputmode="numeric">
+        <button type="button" id="buyQtyPlus">+</button>
+      </span>
+    </div>
+    <div class="modal-sum"><span style="font-size:14px;color:var(--sub)">商品金额合计</span><span class="pnum" id="buySum">¥0</span></div>
+    <div class="ok-btns">
+      <button class="btn btn-red" id="buyNowConfirm">立即购买 · 填写收货信息</button>
+      <button class="secondary-btn" id="buyAddCart">加入购物袋</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 结算弹窗 ===== -->
+<div class="modal-wrap" id="checkoutModal">
+  <div class="modal-card">
+    <div id="checkoutFormWrap">
+      <div class="modal-head">
+        <div><h3>确认订单</h3><p>请填写真实收货信息，以便酒厂安排发货</p></div>
+        <button class="close-x" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <form id="checkoutForm" novalidate>
+        <div class="field"><label>收货人姓名 *</label><input name="receiver" type="text" placeholder="请输入收货人姓名" required></div>
+        <div class="field"><label>手机号码 *</label><input name="phone" type="tel" placeholder="11 位手机号码" required></div>
+        <div class="field"><label>收货地址 *</label><input name="address" type="text" placeholder="省 / 市 / 区（县） / 详细街道门牌" required></div>
+        <div class="field"><label>发票需求</label><select name="invoice"><option>不需要发票</option><option>增值税普通发票</option><option>增值税专用发票</option></select></div>
+        <div class="field"><label>备注说明（选填）</label><textarea name="note" placeholder="期望到货时间、特殊包装要求等"></textarea></div>
+        <div class="order-box" id="checkoutSummary" style="margin-bottom:18px"></div>
+        <button class="btn btn-red" type="submit" style="width:100%">提交订单</button>
+        <p style="font-size:11.5px;color:var(--sub);margin-top:12px;line-height:1.65">说明：提交后生成正式订单单号。为保障您的资金安全，货款由酒厂业务核对订单后与您对公或官方渠道结算。</p>
+      </form>
+    </div>
+    <div class="order-ok" id="orderOkBox" style="display:none">
+      <div class="ok-badge">✓</div>
+      <h3 style="font-family:var(--serif);color:var(--red);font-size:24px">订单提交成功</h3>
+      <div class="order-no" id="orderNoText"></div>
+      <div class="order-box" id="orderDetailText"></div>
+      <div class="ok-btns" style="margin-top:20px">
+        <button class="btn btn-red" id="copyOrderBtn">一键复制订单内容</button>
+        <a class="secondary-btn" href="tel:085122220233">致电酒厂确认：0851-22220233</a>
+        <button class="secondary-btn" data-close-modal>完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 定制询价弹窗 ===== -->
+<div class="modal-wrap" id="customModal">
+  <div class="modal-card">
+    <div id="customFormWrap">
+      <div class="modal-head">
+        <div><h3>企业定制询价</h3><p>酒厂业务将为您匹配酒样并出具正式报价单</p></div>
+        <button class="close-x" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <form id="customForm" novalidate>
+        <div class="order-box" id="customSummaryBox" style="margin-bottom:18px"></div>
+        <div class="field"><label>企业 / 单位名称</label><input name="company" type="text" placeholder="用于定制署名参考"></div>
+        <div class="field"><label>联系人称呼 *</label><input name="name" type="text" placeholder="您的称呼" required></div>
+        <div class="field"><label>联系电话 *</label><input name="phone" type="tel" placeholder="11 位手机号码" required></div>
+        <div class="field"><label>补充要求</label><textarea name="note" placeholder="如先寄酒样、外盒配色、企业 Logo 等"></textarea></div>
+        <button class="btn btn-red" type="submit" style="width:100%">生成定制询价单</button>
+      </form>
+    </div>
+    <div class="order-ok" id="customOkBox" style="display:none">
+      <div class="ok-badge">✓</div>
+      <h3 style="font-family:var(--serif);color:var(--red);font-size:24px">定制需求单已生成</h3>
+      <div class="order-no" id="customNoText"></div>
+      <div class="order-box" id="customDetailText"></div>
+      <div class="ok-btns" style="margin-top:20px">
+        <button class="btn btn-red" id="copyCustomBtn">一键复制定制需求</button>
+        <button class="secondary-btn" data-close-modal>完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* 清理外部预览容器挂载的悬浮角标/水印宿主（本地或自有服务器部署时不存在，不影响） */
+  function cleanHostOverlay(){
+    var el = document.getElementById("ccm-html-header-ssr");
+    if(el && el.parentNode) el.parentNode.removeChild(el);
+    var list = document.querySelectorAll("[data-miaoda-overlay]");
+    for(var i=0;i<list.length;i++){ if(list[i].parentNode) list[i].parentNode.removeChild(list[i]); }
+  }
+  cleanHostOverlay();
+  if(typeof MutationObserver !== "undefined"){
+    var ovObs = new MutationObserver(cleanHostOverlay);
+    try{ ovObs.observe(document.documentElement, {childList:true, subtree:true}); }catch(e){}
+    setTimeout(function(){ try{ ovObs.disconnect(); }catch(e){} cleanHostOverlay(); }, 15000);
+  }
+  /* ================= 网站接口配置区（后续对接只需修改这三项） =================
+   * 1. VIDEO_URL        ：品牌宣传片 mp4 地址。填入后，家族页下方封面点击即可直接播放。
+   * 2. ORDER_API_URL    ：购买下单接口地址。填入后端接口后，提交订单自动 POST JSON 到该地址。
+   * 3. BUY_REDIRECT_URL ：外部购买页地址（如微店/淘宝/小程序H5商城）。填入后点击「购买」直接跳转。
+   * ====================================================================== */
+  var SITE_CONFIG = {
+    VIDEO_URL: "",
+    ORDER_API_URL: "",
+    BUY_REDIRECT_URL: ""
+  };
+
+  var fmt = function(n){ return "¥" + Number(n).toLocaleString("zh-CN"); };
+
+  var PRODUCTS = {
+    xitai: {
+      id:"xitai", name:"玺台御品 · 珍藏版 V001", short:"玺台御品 V001", kicker:"高端臻藏 · 官方参考价 ¥899", price:899,
+      specText:"酱香型 · 53%vol · 500mL",
+      specs:[["香型","酱香型白酒"],["酒精度","53%vol"],["净含量","500mL"],["质量等级","优级"],["执行标准","GB/T 26760-2011"],["包装形式","浮雕陶瓷瓶 + 同色礼盒"]],
+      desc:"黔信家族高端臻藏之作。玄黑瓶身浮雕祥云瑞兽纹样，金色瓶颈与方印瓶盖相得益彰，外配同色描金礼盒，沉稳大气。甄选高粱、小麦与赤水河畔之水，采用传统大曲坤沙工艺酿造，经陶坛陈贮与精心勾调，酱香突出、醇厚协调、回味悠长。适合高端商务礼赠、重要宴请与私人收藏。"
+    },
+    jingji: {
+      id:"jingji", name:"京畿神韵", short:"京畿神韵", kicker:"中端经典 · 官方参考价 ¥599", price:599,
+      specText:"酱香型 · 53%vol · 500mL",
+      specs:[["香型","酱香型白酒"],["酒精度","53%vol"],["净含量","500mL"],["瓶型配色","经典红釉 / 琥珀釉"],["瓶盖设计","金色旋纹盖"],["包装形式","红金礼盒装"]],
+      desc:"「黔信坊」出品的中端经典酱香酒。红黄撞色礼盒热烈喜庆，金色旋纹瓶盖精致大方，红釉与琥珀釉双瓶设计极具辨识度。酒体酱香纯正、入口绵甜净爽，落口舒适，既能登堂入席，也不失走亲访友的人情温度。适合家庭聚餐、节庆送礼与日常宴席。"
+    },
+    guibin: {
+      id:"guibin", name:"黔信坊 · 贵宾接待酒", short:"贵宾接待酒", kicker:"中端经典 · 官方参考价 ¥599", price:599,
+      specText:"酱香型 · 50%vol · 500mL",
+      specs:[["香型","酱香型白酒"],["酒精度","50%vol"],["净含量","500mL"],["品牌商标","黔信坊"],["瓶身设计","金色主标 + 红色飘带"],["包装形式","金棕商务礼盒"]],
+      desc:"专为商务接待场景打造的「黔信坊」代表作。茅型乳白瓷瓶配金色主标，瓶颈系经典红色飘带，金棕外盒绘有传统人物线描图案，儒雅持重。50%vol 入口更加绵柔顺滑、刺激性低，适合长桌慢谈、频繁举杯的政企接待与商务宴请。"
+    },
+    jty: {
+      id:"jty", name:"黔信 · 聚团圆", short:"聚团圆", kicker:"中端经典 · 官方参考价 ¥599", price:599,
+      specText:"酱香型 · 53%vol · 500mL",
+      specs:[["香型","酱香型白酒"],["酒精度","53%vol"],["净含量","500mL"],["瓶身设计","红釉金边瓶"],["外盒工艺","金色山河浮雕"],["包装形式","正红双开礼盒"]],
+      desc:"一桌人的贵州，一坛酒的时间。「聚团圆」以正红双开礼盒搭配金色山河浮雕，开盒见酒，合盒成景。红釉瓶配金边圈足，杯口留香持久，口感醇厚回甘。为婚宴、寿宴、乔迁与除夕团圆饭而生，把喜庆和体面一起端上桌。"
+    }
+  };
+
+  var SPIRITS = [
+    {code:"G1", price:80,  tag:"入门口粮", desc:"酱香纯正、入口干净、后味爽净，适合大批量员工福利与日常接待等注重性价比的定制场景。"},
+    {code:"G2", price:120, tag:"经典均衡", desc:"酱香、醇甜与粮香协调均衡，入口柔顺，是商务伴手礼与中型企业接待的主力酒体。"},
+    {code:"G3", price:380, tag:"高阶臻选", desc:"酒体醇厚丰满、层次丰富、陈香突出，适合核心客户礼赠、周年庆典与高端封坛定制。"},
+    {code:"M1", price:160, tag:"商务柔顺", desc:"入口绵柔顺滑、刺激性低，饮后舒适，适合高频商务接待与宴席场合。"},
+    {code:"M2", price:180, tag:"陈香协调", desc:"在柔顺酒体基础上增添老熟香与回甘，余韵绵长，适合企业周年纪念酒定制。"},
+    {code:"21", price:null,tag:"特色定制", desc:"特色风格酒体，可根据企业偏好口感进行定向勾调与寄样品评，价格与起订量面议。"}
+  ];
+
+  /* ---------- Toast & 剪贴板 ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, cb){
+    function fb(){
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); if(cb) cb();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ if(cb) cb(); }, fb);
+    } else { fb(); }
+  }
+  function getImgSrc(id){
+    var el = document.querySelector('.fam-item[data-id="' + id + '"] .fam-stage img');
+    return el ? el.src : "";
+  }
+
+  /* ---------- 家族筛选 ---------- */
+  var fTabs = Array.prototype.slice.call(document.querySelectorAll("#familyTabs .ftab"));
+  function applyFilter(f){
+    fTabs.forEach(function(b){ b.classList.toggle("is-active", b.getAttribute("data-filter") === f); });
+    Array.prototype.forEach.call(document.querySelectorAll(".fam-item"), function(card){
+      var t = card.getAttribute("data-tier");
+      card.hidden = !((f === "all") || t === f);
+    });
+  }
+  fTabs.forEach(function(b){ b.addEventListener("click", function(){ applyFilter(b.getAttribute("data-filter")); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-nav-filter]"), function(a){
+    a.addEventListener("click", function(){ applyFilter(a.getAttribute("data-nav-filter")); });
+  });
+
+  /* ---------- 购物袋 ---------- */
+  var CART_KEY = "qx_cart_v3";
+  var cart = [];
+  try{ cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }catch(e){ cart = []; }
+  function saveCart(){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){} renderCart(); }
+  function addToCart(id, pack, qty){
+    pack = pack || 1; qty = qty || 1;
+    var found = null;
+    cart.forEach(function(it){ if(it.id === id && it.pack === pack) found = it; });
+    if(found) found.qty += qty; else cart.push({id:id, pack:pack, qty:qty});
+    saveCart();
+  }
+  function renderCart(){
+    var count = cart.reduce(function(s, it){ return s + it.qty; }, 0);
+    var badge = document.getElementById("cartCount");
+    badge.textContent = count; badge.classList.toggle("show", count > 0);
+    var box = document.getElementById("cartItems");
+    if(!cart.length){
+      box.innerHTML = '<p class="cart-empty">购物袋还是空的。<br>去「黔信家族」挑选一瓶好酒。</p>';
+    } else {
+      box.innerHTML = "";
+      cart.forEach(function(it, idx){
+        var p = PRODUCTS[it.id]; if(!p) return;
+        var packLabel = it.pack === 6 ? "整箱（6瓶）" : "单瓶";
+        var unit = p.price * it.pack;
+        var row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML =
+          '<div class="ci-img"></div><div class="ci-info"><h4>' + p.short + '</h4>' +
+          '<div class="ci-spec">' + packLabel + ' · ' + fmt(unit) + '/件</div>' +
+          '<div class="ci-ctrl"><span class="ci-qty">' +
+          '<button data-act="dec" data-idx="' + idx + '">−</button><span>' + it.qty + '</span>' +
+          '<button data-act="inc" data-idx="' + idx + '">+</button></span>' +
+          '<span><span class="ci-price">' + fmt(unit * it.qty) + '</span>' +
+          '<button class="ci-del" data-act="del" data-idx="' + idx + '">删除</button></span></div></div>';
+        var im = document.createElement("img"); im.src = getImgSrc(it.id); im.alt = p.short;
+        row.querySelector(".ci-img").appendChild(im);
+        box.appendChild(row);
+      });
+    }
+    var sum = cart.reduce(function(s, it){ return s + PRODUCTS[it.id].price * it.pack * it.qty; }, 0);
+    document.getElementById("cartTotal").textContent = fmt(sum);
+  }
+  document.getElementById("cartItems").addEventListener("click", function(e){
+    var t = e.target, act = t && t.getAttribute("data-act");
+    if(!act) return;
+    var idx = parseInt(t.getAttribute("data-idx"), 10);
+    if(!cart[idx]) return;
+    if(act === "inc") cart[idx].qty++;
+    if(act === "dec"){ cart[idx].qty--; if(cart[idx].qty <= 0) cart.splice(idx, 1); }
+    if(act === "del") cart.splice(idx, 1);
+    saveCart();
+  });
+  renderCart();
+
+  /* ---------- 遮罩 / 弹窗控制 ---------- */
+  var overlay = document.getElementById("overlay");
+  var drawer = document.getElementById("cartDrawer");
+  function lockBody(on){ document.body.classList.toggle("locked", on); }
+  function closeModals(){ Array.prototype.forEach.call(document.querySelectorAll(".modal-wrap"), function(m){ m.classList.remove("show"); }); }
+  function closeAll(){ drawer.classList.remove("show"); closeModals(); overlay.classList.remove("show"); lockBody(false); }
+  function openLayer(){ closeModals(); drawer.classList.remove("show"); overlay.classList.add("show"); lockBody(true); }
+  overlay.addEventListener("click", closeAll);
+  document.getElementById("cartOpenBtn").addEventListener("click", function(){ openLayer(); renderCart(); drawer.classList.add("show"); });
+  document.getElementById("cartCloseBtn").addEventListener("click", closeAll);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close-modal]"), function(b){ b.addEventListener("click", closeAll); });
+  window.addEventListener("keydown", function(e){ if(e.key === "Escape") closeAll(); });
+
+  /* ---------- 产品详情弹窗 ---------- */
+  var detailModal = document.getElementById("detailModal"), detailId = "xitai";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-detail]"), function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      var id = el.getAttribute("data-open-detail"), p = PRODUCTS[id]; if(!p) return;
+      detailId = id;
+      document.getElementById("detailKicker").textContent = p.kicker;
+      document.getElementById("detailName").textContent = p.name;
+      document.getElementById("detailPrice").textContent = fmt(p.price);
+      document.getElementById("detailDesc").textContent = p.desc;
+      var wrap = document.getElementById("detailImgWrap");
+      wrap.innerHTML = "";
+      var im = document.createElement("img"); im.src = getImgSrc(id); im.alt = p.name;
+      wrap.appendChild(im);
+      document.getElementById("detailSpecs").innerHTML = p.specs.map(function(s){ return "<div><span>" + s[0] + "</span><b>" + s[1] + "</b></div>"; }).join("");
+      openLayer(); detailModal.classList.add("show");
+    });
+  });
+  document.getElementById("detailBuyBtn").addEventListener("click", function(){ openBuy(detailId); });
+  document.getElementById("detailAddBtn").addEventListener("click", function(){ addToCart(detailId, 1, 1); toast("已加入购物袋"); });
+
+  /* ---------- 购买弹窗 ---------- */
+  var buyModal = document.getElementById("buyModal"), buyPackOpts = document.getElementById("buyPackOpts");
+  var currentBuy = {id:"xitai", pack:1, qty:1};
+  function updateBuy(){
+    var p = PRODUCTS[currentBuy.id];
+    document.getElementById("buyTitle").textContent = p.name;
+    document.getElementById("buySub").textContent = p.specText + " · 单瓶 " + fmt(p.price);
+    document.getElementById("buyQtyInput").value = currentBuy.qty;
+    document.getElementById("buySum").textContent = fmt(p.price * currentBuy.pack * currentBuy.qty);
+  }
+  function openBuy(id){
+    if(SITE_CONFIG.BUY_REDIRECT_URL){
+      window.open(SITE_CONFIG.BUY_REDIRECT_URL, "_blank");
+      return;
+    }
+    currentBuy = {id:id, pack:1, qty:1};
+    Array.prototype.forEach.call(buyPackOpts.querySelectorAll(".opt-pill"), function(x, i){ x.classList.toggle("is-active", i === 0); });
+    updateBuy(); openLayer(); buyModal.classList.add("show");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){
+    b.addEventListener("click", function(){ openBuy(b.getAttribute("data-buy")); });
+  });
+  Array.prototype.forEach.call(buyPackOpts.querySelectorAll(".opt-pill"), function(p){
+    p.addEventListener("click", function(){
+      Array.prototype.forEach.call(buyPackOpts.querySelectorAll(".opt-pill"), function(x){ x.classList.remove("is-active"); });
+      p.classList.add("is-active");
+      currentBuy.pack = parseInt(p.getAttribute("data-pack"), 10); updateBuy();
+    });
+  });
+  document.getElementById("buyQtyMinus").addEventListener("click", function(){ currentBuy.qty = Math.max(1, currentBuy.qty - 1); updateBuy(); });
+  document.getElementById("buyQtyPlus").addEventListener("click", function(){ currentBuy.qty++; updateBuy(); });
+  document.getElementById("buyQtyInput").addEventListener("input", function(){ currentBuy.qty = Math.max(1, parseInt(this.value, 10) || 1); updateBuy(); });
+  document.getElementById("buyAddCart").addEventListener("click", function(){
+    addToCart(currentBuy.id, currentBuy.pack, currentBuy.qty);
+    openLayer(); renderCart(); drawer.classList.add("show");
+  });
+  document.getElementById("buyNowConfirm").addEventListener("click", function(){
+    var p = PRODUCTS[currentBuy.id];
+    startCheckout([{id:currentBuy.id, pack:currentBuy.pack, qty:currentBuy.qty}], p.price * currentBuy.pack * currentBuy.qty, false);
+  });
+
+  /* ---------- 结算下单 ---------- */
+  var checkoutModal = document.getElementById("checkoutModal"), pendingCheckout = null, lastOrderText = "";
+  document.getElementById("checkoutBtn").addEventListener("click", function(){
+    if(!cart.length){ toast("购物袋为空，请先选购产品"); return; }
+    var total = cart.reduce(function(s, it){ return s + PRODUCTS[it.id].price * it.pack * it.qty; }, 0);
+    startCheckout(cart.slice(), total, true);
+  });
+  function buildSummary(items, total){
+    var lines = [];
+    items.forEach(function(it, i){
+      var p = PRODUCTS[it.id], packLabel = it.pack === 6 ? "整箱(6瓶)" : "单瓶";
+      lines.push((i+1) + ". " + p.name + "｜" + packLabel + "｜" + it.qty + " 件 × " + fmt(p.price * it.pack) + " = " + fmt(p.price * it.pack * it.qty));
+    });
+    lines.push("商品金额合计：" + fmt(total) + "（运费另计，以业务确认单为准）");
+    return lines.join("\n");
+  }
+  function startCheckout(items, total, fromCart){
+    openLayer();
+    pendingCheckout = {items:items, total:total, fromCart:fromCart};
+    document.getElementById("checkoutFormWrap").style.display = "";
+    document.getElementById("orderOkBox").style.display = "none";
+    document.getElementById("checkoutSummary").textContent = buildSummary(items, total);
+    checkoutModal.classList.add("show");
+  }
+  document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!pendingCheckout) return;
+    var f = this, receiver = f.receiver.value.trim(), phone = f.phone.value.trim(), address = f.address.value.trim();
+    if(!receiver){ toast("请填写收货人姓名"); f.receiver.focus(); return; }
+    if(!/^1\d{10}$/.test(phone)){ toast("请填写正确的 11 位手机号"); f.phone.focus(); return; }
+    if(!address){ toast("请填写完整收货地址"); f.address.focus(); return; }
+
+    var now = new Date();
+    var orderNo = "QX" + now.toISOString().replace(/[-:T.Z]/g, "").slice(0, 14) + String(Math.floor(Math.random()*900)+100);
+    var order = {
+      orderNo:orderNo, createdAt:now.toLocaleString("zh-CN"),
+      receiver:receiver, phone:phone, address:address, invoice:f.invoice.value, note:f.note.value.trim(),
+      items:pendingCheckout.items, total:pendingCheckout.total
+    };
+    try{
+      var orders = JSON.parse(localStorage.getItem("qx_orders") || "[]");
+      orders.push(order); localStorage.setItem("qx_orders", JSON.stringify(orders));
+    }catch(err){}
+    if(SITE_CONFIG.ORDER_API_URL){
+      try{ fetch(SITE_CONFIG.ORDER_API_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(order)}).catch(function(){}); }catch(err){}
+    }
+    lastOrderText = "【黔信酒业官方购酒订单】\n订单号：" + orderNo +
+      "\n收货人：" + receiver + "（" + phone + "）\n收货地址：" + address +
+      "\n发票：" + order.invoice + (order.note ? "\n备注：" + order.note : "") +
+      "\n\n商品明细：\n" + buildSummary(order.items, order.total) +
+      "\n\n—— 贵州省仁怀市黔信酒业有限公司";
+    document.getElementById("orderNoText").textContent = "订单号：" + orderNo;
+    document.getElementById("orderDetailText").textContent = lastOrderText;
+    document.getElementById("checkoutFormWrap").style.display = "none";
+    document.getElementById("orderOkBox").style.display = "";
+    if(pendingCheckout.fromCart){ cart = []; saveCart(); }
+  });
+  document.getElementById("copyOrderBtn").addEventListener("click", function(){
+    copyText(lastOrderText, function(){ toast("订单已复制，请发送给酒厂确认"); });
+  });
+
+  /* ---------- 定制选配器 ---------- */
+  var spiritGrid = document.getElementById("spiritGrid"), currentSpirit = SPIRITS[0], currentScene = "企业商务定制";
+  var qtyInput = document.getElementById("qtyInput");
+  SPIRITS.forEach(function(sp, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "spirit-btn" + (i === 0 ? " is-active" : "");
+    b.innerHTML = '<span class="code">' + sp.code + '</span><span class="sp">' + (sp.price ? "¥" + sp.price : "面议") + '</span>';
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(spiritGrid.children, function(x){ x.classList.remove("is-active"); });
+      b.classList.add("is-active"); currentSpirit = sp; renderSpirit();
+    });
+    spiritGrid.appendChild(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#sceneRow .scene-pill"), function(p){
+    p.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#sceneRow .scene-pill"), function(x){ x.classList.remove("is-active"); });
+      p.classList.add("is-active"); currentScene = p.getAttribute("data-scene"); renderSpirit();
+    });
+  });
+  function getQty(){ return Math.max(1, parseInt(qtyInput.value, 10) || 1); }
+  document.getElementById("qtyMinus").addEventListener("click", function(){ qtyInput.value = Math.max(1, getQty() - 1); renderSpirit(); });
+  document.getElementById("qtyPlus").addEventListener("click", function(){ qtyInput.value = getQty() + 1; renderSpirit(); });
+  qtyInput.addEventListener("input", renderSpirit);
+
+  function renderSpirit(){
+    var qty = getQty();
+    document.getElementById("cfgCodeLabel").textContent = "当前：" + currentSpirit.code;
+    document.getElementById("sdText").innerHTML = "<b>" + currentSpirit.code + " · " + currentSpirit.tag + "</b>" + currentSpirit.desc;
+    document.getElementById("qtyBoxes").textContent = Math.round(qty / 6 * 10) / 10;
+    document.getElementById("cfgEst").textContent = currentSpirit.price ? fmt(currentSpirit.price * qty) : "价格面议";
+  }
+  renderSpirit();
+  function buildPlan(){
+    var qty = getQty();
+    return "定制用途：" + currentScene + "\n酒体编号：" + currentSpirit.code + "（" + currentSpirit.tag + "）" +
+      "\n酒体参考单价：" + (currentSpirit.price ? ("¥" + currentSpirit.price) : "面议") +
+      "\n定制数量：" + qty + " 瓶（约 " + (Math.round(qty/6*10)/10) + " 箱）" +
+      "\n预估酒体费用：" + (currentSpirit.price ? fmt(currentSpirit.price * qty) : "面议") +
+      "\n（注：预估仅含酒体费用，瓶体、包装、设计及物流另计）";
+  }
+  document.getElementById("cfgCopyBtn").addEventListener("click", function(){
+    copyText("【黔信酒业 · 企业定制方案】\n" + buildPlan(), function(){ toast("定制方案已复制"); });
+  });
+  var lastCustomText = "";
+  document.getElementById("cfgInquiryBtn").addEventListener("click", function(){
+    document.getElementById("customFormWrap").style.display = "";
+    document.getElementById("customOkBox").style.display = "none";
+    document.getElementById("customSummaryBox").textContent = buildPlan();
+    openLayer(); document.getElementById("customModal").classList.add("show");
+  });
+  document.getElementById("customForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = this, name = f.name.value.trim(), phone = f.phone.value.trim();
+    if(!name){ toast("请填写联系人称呼"); f.name.focus(); return; }
+    if(!/^1\d{10}$/.test(phone)){ toast("请填写正确的 11 位手机号"); f.phone.focus(); return; }
+    var no = "DZ" + Date.now();
+    lastCustomText = "【黔信酒业 · 企业定制询价单】\n单号：" + no +
+      "\n企业/单位：" + (f.company.value.trim() || "未填写") + "\n联系人：" + name + "（" + phone + "）\n\n" + buildPlan() +
+      (f.note.value.trim() ? "\n补充要求：" + f.note.value.trim() : "");
+    document.getElementById("customNoText").textContent = "单号：" + no;
+    document.getElementById("customDetailText").textContent = lastCustomText;
+    document.getElementById("customFormWrap").style.display = "none";
+    document.getElementById("customOkBox").style.display = "";
+  });
+  document.getElementById("copyCustomBtn").addEventListener("click", function(){
+    copyText(lastCustomText, function(){ toast("询价单已复制"); });
+  });
+
+  /* ---------- 宣传片预留位（VIDEO_URL 接口） ---------- */
+  (function(){
+    var video = document.getElementById("brandVideo");
+    var poster = document.getElementById("filmPoster");
+    var sub = document.getElementById("filmPosterSub");
+    if(SITE_CONFIG.VIDEO_URL){
+      video.src = SITE_CONFIG.VIDEO_URL;
+      sub.textContent = "点击播放品牌宣传片（1080P 高清）";
+    } else {
+      sub.textContent = "点击播放品牌宣传片";
+    }
+    function activateFilm(){
+      if(SITE_CONFIG.VIDEO_URL){
+        poster.style.display = "none";
+        video.style.display = "block";
+        video.play().catch(function(){});
+      } else {
+        toast("宣传片播放接口已预留，填入视频链接即可自动播放");
+      }
+    }
+    poster.addEventListener("click", activateFilm);
+    poster.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " ") activateFilm(); });
+  })();
+
+  /* ---------- 底部咨询 ---------- */
+  var lastInq = "";
+  document.getElementById("inquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = this, name = f.name.value.trim(), phone = f.phone.value.trim();
+    if(!name){ f.name.focus(); toast("请填写称呼"); return; }
+    if(!/^1\d{10}$/.test(phone)){ f.phone.focus(); toast("请填写正确的 11 位手机号"); return; }
+    lastInq = "【黔信酒业采购咨询】\n称呼：" + name + "\n电话：" + phone + "\n意向：" + f.need.value + (f.msg.value.trim() ? "\n备注：" + f.msg.value.trim() : "");
+    document.getElementById("formOk").classList.add("show");
+  });
+  document.getElementById("copyInqBtn").addEventListener("click", function(){
+    copyText(lastInq, function(){ toast("咨询内容已复制"); });
+  });
+
+  /* ---------- 导航、满屏圆点联动 ---------- */
+  var topNav = document.getElementById("topNav"), fpNav = document.getElementById("fpNav");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("#page1, #news, #page3, #page4, #origin, #craft, #contact"));
+  var navLinks = Array.prototype.slice.call(fpNav.querySelectorAll("a"));
+  function updateNav(){
+    var y = window.scrollY || window.pageYOffset;
+    topNav.classList.toggle("scrolled", y > 10);
+    var active = "page1", dark = true;
+    sections.forEach(function(sec){
+      var top = sec.offsetTop;
+      if(y + 140 >= top){ active = sec.id; dark = sec.getAttribute("data-dark") === "1"; }
+    });
+    fpNav.classList.toggle("on-dark", dark);
+    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-sec") === active); });
+  }
+  window.addEventListener("scroll", updateNav, {passive:true});
+  updateNav();
+
+  var mBtn = document.getElementById("menuBtn"), mMenu = document.getElementById("mobileMenu");
+  mBtn.addEventListener("click", function(){
+    var open = mMenu.classList.toggle("is-open");
+    mBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    lockBody(open);
+  });
+  Array.prototype.forEach.call(mMenu.querySelectorAll("a"), function(a){
+    a.addEventListener("click", function(){ mMenu.classList.remove("is-open"); mBtn.setAttribute("aria-expanded","false"); lockBody(false); });
+  });
+
+  /* ---------- 滚动显现 ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); } });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:.08});
+    Array.prototype.forEach.call(reveals, function(el){ ro.observe(el); });
+  } else {
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
